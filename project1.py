@@ -109,7 +109,7 @@ canva.pack(fill="both", expand=True)
 
 settings = tk.Label(window, 
                    text="Sie stehen vor 6 verschiedenen Türen,\n"
-                   "welche alle ein Hinweis oder eine Aufgabe haben,\n"
+                   "vier davon enthalten einen Hinweis oder eine Aufgabe,\n"
                    "doch es gibt nur eine richtige Reihenfolge,\n"
                    "die zur richtigen Lösung führt", 
                    font=("Arial", 12), wraplength=400)
@@ -122,10 +122,10 @@ doors = [
         image_path="door.jpg"),
     # [Other doors remain the same...]
     Door(window, 445, 135, "Door 2", "black", 
-        lambda: [ws := new_window("2-3-3-444-33-777-33 3-444-33 6-88-6-6-33-777-6 3-33-777 33-777-7777-8-33-6 88-6-3 3-33-777 3-777-444-8-8-33-6 9999-444-333-333-33-777 7777-444-33 33-777-4-33-22-33-6 7777-33-22-7777"), ws.after(120000, ws.destroy)],   #addiere die Nummern der ersten und der dritten ZIffer. Sie ergeben sechs 
+        lambda: [ws := new_window("2-3-3-444-33-777-33 3-444-33 66-88-6-6-33-777-66 3-33-777 33-777-7777-8-33-66 88-66-3 3-33-777 3-777-444-8-8-33-66 9999-444-333-333-33-777 7777-444-33 33-777-4-33-22-33-66 7777-33-222-44-7777"), ws.after(120000, ws.destroy)],   #addiere die Nummern der ersten und der dritten ZIffer. Sie ergeben sechs 
         image_path="door.jpg"),
     Door(window, 617, 135, "Door 3", "red", 
-        lambda: [ws := new_window("dBile edn Drcthsnuiurdh dre etrsnen, drhteicn nud tzcwenet dnu dre lztense Zfifer. rde ducrhsnnticit oslteh rvei rgenbee"), ws.after(120000, ws.destroy)],    #Bilde den Durchschnitt der ersten, dritten und zweiten und der letzten  Ziffer. der durchscnnitt sollte vier ergeben,  
+        lambda: [ws := new_window("dBile edn Drcthsnuihct dre etrsne, drteitn nud tzwenei dnu dre lztente Zfifer. rde ducrhsnhtict osltel rvei rgenbee"), ws.after(120000, ws.destroy)],    #Bilde den Durchschnitt der ersten, dritten und zweiten und der letzten  Ziffer. der durchscnnitt sollte vier ergeben,  
         image_path="door.jpg"),
     Door(window, 780, 135, "Door 4", "yellow", 
         lambda: [ws := new_window("9999-2-44-555-33-66 4-33-777-2-3-33 7777-444-66-3 222-666-3-33-7777 3-33-7777 9999-444-333-333-33-777-66 2-555-555-33\n Ähnlich wie Tür 2"), ws.after(120000, ws.destroy)],  #alle Ziffern des Codes sind gerade Zahlen
@@ -349,8 +349,8 @@ def lvl3():
             def verify_archive_code():
                 """Verify if the selected drawers are in correct chronological order"""
                 # The correct chronological order (earliest to latest):
-                # 476 (Schublade 5) → 1453 (Schublade 3) → 1789 (Schublade 1) → 1969 (Schublade 2)
-                # Digits: 6, 3, 9, 9
+                # 476 (Schublade 5) → 1453 (Schublade 3) → 1789 (Schublade 1) → 1960 (Schublade 4)
+                # Digits: 6, 3, 9, 0
                 
                 correct_order = [5, 3, 1, 4]  # Drawer numbers in chronological order
                 expected_code = "6390"
@@ -366,7 +366,7 @@ def lvl3():
                 
                 if user_code == expected_code:
                     # Correct! Show success and proceed
-                    ws = new_window("Richtig! Das Archiv öffnet sich! Du hast den Code 6399 gefunden!\nProbiere ein anderes Rätsel")
+                    ws = new_window("Richtig! Das Archiv öffnet sich! Du hast den Code 6390 gefunden!\nProbiere ein anderes Rätsel")
                     ws.after(3000, lambda: [ws.destroy(), lvl3()])
                 else:
                     # Wrong! Show failure and restart
@@ -420,7 +420,7 @@ def lvl3():
             def submit_code():
                 user_code = code_entry.get().strip()
                 if user_code == "6390":
-                    ws = new_window("Richtig! Das Archiv öffnet sich! Du hast den Code 6399 gefunden!")
+                    ws = new_window("Richtig! Das Archiv öffnet sich! Du hast den Code 6390 gefunden!")
                     ws.after(3000, lambda: [ws.destroy(), lvl3()])
                 else:
                     ws = new_window(f"Falsch! Dein Code: {user_code}. Versuche es nochmal!")
@@ -744,7 +744,7 @@ def lvl3():
 
             # UI
 
-    # Solution word based on false statements: VPGKNDSR
+    # Solution word based on false statements: VPGKNDSN
 
             
             # return "break"
